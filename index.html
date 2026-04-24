@@ -1,0 +1,38 @@
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.*;
+
+@SpringBootApplication
+@RestController
+public class WomenSafetyApp {
+
+    public static void main(String[] args) {
+        SpringApplication.run(WomenSafetyApp.class, args);
+    }
+
+    // Home endpoint
+    @GetMapping("/")
+    public String home() {
+        return "Women Safety Alert System is Running 🚨";
+    }
+
+    // Emergency Alert API
+    @PostMapping("/alert")
+    public String sendAlert(@RequestBody AlertRequest request) {
+
+        // Simulate alert (you can replace with SMS API later)
+        System.out.println("🚨 EMERGENCY ALERT 🚨");
+        System.out.println("Name: " + request.name);
+        System.out.println("Location: " + request.location);
+        System.out.println("Message: " + request.message);
+
+        return "Alert sent successfully!";
+    }
+
+    // Inner class (so everything is in ONE file)
+    static class AlertRequest {
+        public String name;
+        public String location;
+        public String message;
+    }
+}
